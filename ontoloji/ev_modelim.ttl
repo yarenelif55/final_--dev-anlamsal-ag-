@@ -1,0 +1,115 @@
+@prefix ex: <http://example.org/akilliofis/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### 1. MEKANLARIN (ODALARIN) TANIMLANMASI
+ex:Meeting_Room_1 a sosa:Platform ;
+    rdfs:label "Toplantı Odası 1" .
+
+ex:Open_Office_1 a sosa:Platform ;
+    rdfs:label "Açık Ofis Çalışma Alanı" .
+
+ex:Kitchen_1 a sosa:Platform ;
+    rdfs:label "Ofis Mutfağı" .
+
+ex:Manager_Office a sosa:Platform ;
+    rdfs:label "Yönetici Odası" .
+
+
+### 2. TOPLANTI ODASI CİHAZLARI (Meeting_Room_1)
+ex:sensor_01 a sosa:Sensor ;
+    rdfs:label "Toplantı Odası Sıcaklık Sensörü" ;
+    sosa:isHostedBy ex:Meeting_Room_1 ;
+    sosa:observes ex:Temperature .
+
+ex:sensor_02 a sosa:Sensor ;
+    rdfs:label "Toplantı Odası Nem Sensörü" ;
+    sosa:isHostedBy ex:Meeting_Room_1 ;
+    sosa:observes ex:Humidity .
+
+ex:sensor_03 a sosa:Sensor ;
+    rdfs:label "Toplantı Odası Hareket Sensörü" ;
+    sosa:isHostedBy ex:Meeting_Room_1 ;
+    sosa:observes ex:Motion .
+
+ex:sensor_04 a sosa:Sensor ;
+    rdfs:label "Toplantı Odası Işık Sensörü" ;
+    sosa:isHostedBy ex:Meeting_Room_1 ;
+    sosa:observes ex:Illuminance .
+
+ex:actuator_01 a sosa:Actuator ;
+    rdfs:label "Toplantı Odası Kliması" ;
+    sosa:isHostedBy ex:Meeting_Room_1 .
+
+
+### 3. AÇIK OFİS CİHAZLARI (Open_Office_1)
+ex:sensor_05 a sosa:Sensor ;
+    rdfs:label "Açık Ofis Sıcaklık Sensörü" ;
+    sosa:isHostedBy ex:Open_Office_1 ;
+    sosa:observes ex:Temperature .
+
+ex:sensor_06 a sosa:Sensor ;
+    rdfs:label "Açık Ofis Nem Sensörü" ;
+    sosa:isHostedBy ex:Open_Office_1 ;
+    sosa:observes ex:Humidity .
+
+ex:sensor_07 a sosa:Sensor ;
+    rdfs:label "Açık Ofis Hareket Sensörü" ;
+    sosa:isHostedBy ex:Open_Office_1 ;
+    sosa:observes ex:Motion .
+
+ex:sensor_08 a sosa:Sensor ;
+    rdfs:label "Açık Ofis Işık Sensörü" ;
+    sosa:isHostedBy ex:Open_Office_1 ;
+    sosa:observes ex:Illuminance .
+
+ex:actuator_02 a sosa:Actuator ;
+    rdfs:label "Açık Ofis Havalandırma Fanı" ;
+    sosa:isHostedBy ex:Open_Office_1 .
+
+
+### 4. MUTFAK CİHAZLARI (Kitchen_1)
+ex:sensor_09 a sosa:Sensor ;
+    rdfs:label "Mutfak Sıcaklık Sensörü" ;
+    sosa:isHostedBy ex:Kitchen_1 ;
+    sosa:observes ex:Temperature .
+
+ex:sensor_10 a sosa:Sensor ;
+    rdfs:label "Mutfak Hareket Sensörü" ;
+    sosa:isHostedBy ex:Kitchen_1 ;
+    sosa:observes ex:Motion .
+
+ex:actuator_03 a sosa:Actuator ;
+    rdfs:label "Mutfak Gaz/Güvenlik Alarmı" ;
+    sosa:isHostedBy ex:Kitchen_1 .
+
+
+### 5. YÖNETİCİ ODASI CİHAZLARI (Manager_Office)
+ex:sensor_12 a sosa:Sensor ;
+    rdfs:label "Yönetici Odası Sıcaklık Sensörü" ;
+    sosa:isHostedBy ex:Manager_Office ;
+    sosa:observes ex:Temperature .
+
+ex:sensor_13 a sosa:Sensor ;
+    rdfs:label "Yönetici Odası Hareket Sensörü" ;
+    sosa:isHostedBy ex:Manager_Office ;
+    sosa:observes ex:Motion .
+
+ex:actuator_04 a sosa:Actuator ;
+    rdfs:label "Yönetici Odası Kliması" ;
+    sosa:isHostedBy ex:Manager_Office .
+
+
+### 6. GÖZLEMLENEN ÖZELLİKLERİN (PROPERTIES) TANIMLANMASI
+ex:Temperature a sosa:ObservableProperty ;
+    rdfs:label "Sıcaklık" .
+
+ex:Humidity a sosa:ObservableProperty ;
+    rdfs:label "Nem" .
+
+ex:Motion a sosa:ObservableProperty ;
+    rdfs:label "Hareket Durumu" .
+
+ex:Illuminance a sosa:ObservableProperty ;
+    rdfs:label "Işık Düzeyi (Aydınlatma)" .
